@@ -5,17 +5,37 @@
 <h1 align="center">Exordium</h1>
 
 <p align="center">
-  <strong>A launcher and mod manager for Legacy Diablo II.</strong><br>
-  Supports every patch from 1.00 to 1.13d, with each mod isolated from the others and from your installation.
+  <strong>A desktop launcher, mod manager and compatibility layer for Legacy Diablo II.</strong><br>
+  Run mods built for patches 1.00 through 1.14d without replacing files in your Diablo II installation.
+</p>
+
+<p align="center">
+  <a href="https://github.com/HarvestWombs/Exordium/releases/latest"><strong>Download the latest release</strong></a>
+  ·
+  <a href="#getting-started">Getting started</a>
+  ·
+  <a href="#for-mod-authors">For mod authors</a>
 </p>
 
 > **Status:** In development. Windows only; Linux and macOS support is a work in progress.
 
 ## Overview
 
-Exordium installs, organizes and launches Diablo II mods from a single library.
+Exordium turns a Diablo II installation into a reusable foundation for a library of mods. It manages the patch each mod
+expects, assembles an isolated launch folder, applies that mod's settings, starts the game and follows the session until
+its characters have been backed up.
 
-Diablo II mods target specific patches, and they share one game folder and one set of registry settings, so they conflict with each other and with the base game. Exordium keeps every patch side by side, determines which one a mod requires, and launches the mod on it with its own files, settings and characters. Your Diablo II installation is left unchanged.
+Normally, Diablo II mods compete for one game folder, one `Patch_D2.mpq` and one set of Windows registry values. Mods made
+for different patches cannot safely live together. Exordium separates those pieces into layers:
+
+1. **Your game files** come from your own Diablo II installation and are linked into Exordium's library.
+2. **A core** supplies the files for the exact patch a title needs.
+3. **The mod** contributes its MPQs, loose data, plugins, settings, artwork and documentation.
+4. **A box** presents those layers to the game as one normal Diablo II folder, without duplicating the large base archives.
+
+Patches 1.00 through 1.13d run through Exordium's shared compatibility loader. A 1.14d installation can also be imported
+and used to launch 1.14d loose-data mods through Blizzard's own `Game.exe`; plugin DLLs and custom MPQ loading are not
+available on that version. See [1.14d support](#114) for the exact differences.
 
 ## How it works
 
@@ -23,9 +43,26 @@ Diablo II mods target specific patches, and they share one game folder and one s
 
 **Boxes.** Each mod runs from its own folder, built from links to the game, its core and the mod. Mods cannot affect one another, and each adds almost no disk space beyond its own files.
 
-**Private registry.** Diablo II stores video and gateway settings in the Windows registry, which every mod normally shares. Each box has a private registry, so these settings stay with the mod and your machine's Diablo II settings are not changed. [1.14](#114) is the exception.
+**Private registry.** Diablo II stores video and gateway settings in the Windows registry, which every mod normally shares. Each pre-1.14 box has a private registry, so these settings stay with the mod and your machine's Diablo II settings are not changed. [1.14d](#114) is the exception.
 
-**Game loader.** Patches before 1.14 need a `Game.exe` that a modern installation does not provide. Exordium's loader takes its place on every core from 1.00 to 1.13d: it opens the mod's MPQs in order, loads PlugY, D2Mod and the mod's own DLLs, and hands over to the game.
+**Game loader.** Patches before 1.14 need a `Game.exe` that a modern installation does not provide. Exordium's loader takes its place on every core from 1.00 to 1.13d: it opens the mod's MPQs in order, loads PlugY, D2Mod and the mod's own DLLs, and hands over to the game. Version 1.14d instead launches the authentic `Game.exe` copied from your installation.
+
+## Screenshots
+
+![Exordium library showing installed mods, collections and recent uploads](docs/screenshots/library.jpg)
+
+<p align="center"><em>The library keeps installed mods, cores, collections and new uploads in one place.</em></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/browse.jpg" alt="Unified Exordium mod browser"></td>
+    <td width="50%"><img src="docs/screenshots/mod-overview.jpg" alt="Exordium mod overview page"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Browse Internet Archive and ModDB results together, inspect them, then install in-app.</em></td>
+    <td align="center"><em>Each title has its own characters, documentation, screenshots, backups and launch settings.</em></td>
+  </tr>
+</table>
 
 ## Comparison with D2SE
 
@@ -46,9 +83,11 @@ The main difference is isolation. D2SE runs mods from inside your Diablo II inst
 
 ## Contents
 
+- [What Exordium does](#overview)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Requirements](#requirements)
-- [Using Exordium](#using-exordium): getting started, the library, adding mods, cores, 1.14, how a mod runs, multiplayer, video, saves, settings, troubleshooting
+- [Using Exordium](#using-exordium): getting started, the library, adding mods, cores, 1.14d, how a mod runs, multiplayer, video, saves, settings, troubleshooting
 - [FAQ](#faq)
 - [For mod authors](#for-mod-authors): the manifest, documentation, changelogs, art and links, updates, realms
 - [Building from source](#building-from-source)
@@ -171,11 +210,13 @@ Cores come from Exordium's catalog, and every download is checked against its pu
 
 Every core carries the twelve language files: ENG, DEU, FRA, ESP, ITA, POL, POR, RUS, KOR, JPN, CHI and SIN. Choose a title's language in its Properties.
 
-### 1.14
+<a id="114"></a>
 
-Patch 1.14 merged the game's DLLs into a single `Game.exe`, so Exordium's loader cannot stand in for it. A 1.14 core runs on Blizzard's own `Game.exe`, with fewer features than older cores.
+### 1.14d support
 
-| | 1.00 to 1.13d | 1.14 |
+Patch 1.14 merged the game's DLLs into a single `Game.exe`, so Exordium's loader cannot stand in for it. A 1.14d core runs on Blizzard's own `Game.exe`, with fewer features than older cores.
+
+| | 1.00 to 1.13d | 1.14d |
 |---|---|---|
 | **`Game.exe`** | Exordium's loader | Blizzard's |
 | **Loose files in `data`, `-direct`, `-txt`** | Yes | Yes |
@@ -184,9 +225,9 @@ Patch 1.14 merged the game's DLLs into a single `Game.exe`, so Exordium's loader
 | **Game settings** | A private registry | Your machine's Diablo II registry keys |
 | **Battle.net lockdown** | Yes | No |
 
-**Getting the core.** 1.14 cores are not in the catalog. If your Diablo II installation is on 1.14, setup copies its `Game.exe`, `Patch_D2.mpq` and `BlizzardError.exe` into `library\cores`, and the core appears in the library. In an existing library, use **Copy from install** in Browse, Cores, or **Install core** on a mod that needs it. Your installation is not changed.
+**Getting the core.** The 1.14d core is not in the catalog. If your Diablo II installation is on 1.14d, setup copies its `Game.exe`, `Patch_D2.mpq` and `BlizzardError.exe` into `library\cores`, and the core appears in the library. In an existing library, use **Copy from install** in Browse, Cores, or **Install core** on a mod that needs it. Your installation is not changed.
 
-**Running a 1.14d mod.** A 1.14 mod is a `data` folder of loose files.
+**Running a 1.14d mod.** A 1.14d mod is a `data` folder of loose files.
 
 1. Unpack the mod so that its `data` folder sits at the top of one folder.
 2. Add an `exordium.mod.json` beside it:
@@ -208,7 +249,7 @@ Patch 1.14 merged the game's DLLs into a single `Game.exe`, so Exordium's loader
 
 `direct` reads the mod's `data` folder before the game's MPQs, and `txt` compiles the mod's `.txt` tables when the game starts. A mod that lists MPQs or plugin DLLs cannot start on this core, and PlugY is skipped with a warning.
 
-**Before you play.** A 1.14 run writes the title's settings to your machine's Diablo II registry keys and leaves them there, so the next game you start outside Exordium uses them. There is no Battle.net lockdown, so keep modded games off Battle.net yourself. A 1.14 title's page shows both as a warning.
+**Before you play.** A 1.14d run writes the title's settings to your machine's Diablo II registry keys and leaves them there, so the next game you start outside Exordium uses them. There is no Battle.net lockdown, so keep modded games off Battle.net yourself. A 1.14d title's page shows both as a warning.
 
 ### How a mod runs
 
@@ -218,7 +259,7 @@ If a box ever looks wrong, **Properties, Files, Rebuild Box** brings its links a
 
 **The loader.** Before 1.14, a box's `Game.exe` is Exordium's own loader, made to look like that core's `Game.exe`. It opens the MPQs in the right order, loads the plugins, and starts the game.
 
-**The registry.** Each box has a private registry. A mod's video, gateway and Glide settings stay with that mod, and your machine's Diablo II settings are not changed. [1.14](#114) is the exception.
+**The registry.** Each box has a private registry. A mod's video, gateway and Glide settings stay with that mod, and your machine's Diablo II settings are not changed. [1.14d](#114) is the exception.
 
 **Several copies.** Press Play again while a title runs to start another copy, for a TCP/IP game with yourself or to play several characters. Each copy has its own registry and log.
 
@@ -298,7 +339,7 @@ Yes. Importing copies a mod into Exordium, so your D2SE install and its mods kee
 In the mod's own save folder, inside Exordium's library. Right-click the title, then Manage, Browse local files. Each title's Backups tab keeps copies.
 
 **Which versions of the game are supported?**
-Every patch from 1.00 to 1.13d. 1.14 runs too, on Blizzard's own `Game.exe` copied from your installation, but without plugins, custom MPQs, a private registry or the Battle.net lockdown. See [1.14](#114).
+Every patch from 1.00 to 1.13d. Version 1.14d runs too, on Blizzard's own `Game.exe` copied from your installation, but without plugins, custom MPQs, a private registry or the Battle.net lockdown. See [1.14d support](#114).
 
 **How do I run a 1.14d mod?**
 Your Diablo II installation must be on 1.14d, so that Exordium can copy its core. Then import the mod's `data` folder with an `exordium.mod.json` that sets `"core": "1.14d"`. See [Running a 1.14d mod](#114).
@@ -404,7 +445,7 @@ Use double quotes only, a comma between entries but none after the last, and no 
 
 | Field | Type | If left out | Example | What it does |
 |---|---|---|---|---|
-| `core` | text | required | `"1.10f"` | The patch the mod runs on, spelled exactly as the cores are: 1.00, 1.01, 1.02, 1.03, 1.04b, 1.04c, 1.05, 1.05b, 1.06, 1.06b, 1.07, 1.08, 1.09, 1.09b, 1.09d, 1.10f, 1.11, 1.11b, 1.12a, 1.13c or 1.13d, or 1.14d ([1.14](#114)). |
+| `core` | text | required | `"1.10f"` | The patch the mod runs on, spelled exactly as the cores are: 1.00, 1.01, 1.02, 1.03, 1.04b, 1.04c, 1.05, 1.05b, 1.06, 1.06b, 1.07, 1.08, 1.09, 1.09b, 1.09d, 1.10f, 1.11, 1.11b, 1.12a, 1.13c or 1.13d, or 1.14d ([1.14d support](#114)). |
 | `title` | text | the folder's name | `"The Black Soul"` | The name the library shows. |
 | `version` | text | none | `"0.9.0"` | Shown under the title, and compared against your update feed. Keep the quotes. |
 | `author` | text | none | `"HarvestLabs"` | Shown as BY at the top of the mod's page. |
