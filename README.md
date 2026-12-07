@@ -51,18 +51,15 @@ available on that version. See [1.14d support](#114) for the exact differences.
 
 ![Exordium library showing installed mods, collections and recent uploads](docs/screenshots/library.jpg)
 
-<p align="center"><em>The library keeps installed mods, cores, collections and new uploads in one place.</em></p>
+*The library keeps installed mods, cores, collections and new uploads in one place.*
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/browse.jpg" alt="Unified Exordium mod browser"></td>
-    <td width="50%"><img src="docs/screenshots/mod-overview.jpg" alt="Exordium mod overview page"></td>
-  </tr>
-  <tr>
-    <td align="center"><em>Browse Internet Archive and ModDB results together, inspect them, then install in-app.</em></td>
-    <td align="center"><em>Each title has its own characters, documentation, screenshots, backups and launch settings.</em></td>
-  </tr>
-</table>
+![Unified Exordium mod browser with filters open](docs/screenshots/browse.jpg)
+
+*Browse Internet Archive and ModDB results together, inspect them, then install in-app.*
+
+![Exordium mod overview page](docs/screenshots/mod-overview.jpg)
+
+*Each title has its own characters, documentation, screenshots, backups and launch settings.*
 
 ## Comparison with D2SE
 
@@ -87,6 +84,7 @@ The main difference is isolation. D2SE runs mods from inside your Diablo II inst
 - [Screenshots](#screenshots)
 - [Features](#features)
 - [Requirements](#requirements)
+- [Windows Defender](#windows-defender)
 - [Using Exordium](#using-exordium): getting started, the library, adding mods, cores, 1.14d, how a mod runs, multiplayer, video, saves, settings, troubleshooting
 - [FAQ](#faq)
 - [For mod authors](#for-mod-authors): the manifest, documentation, changelogs, art and links, updates, realms
@@ -137,6 +135,27 @@ The main difference is isolation. D2SE runs mods from inside your Diablo II inst
 - Your own copy of Diablo II, and Lord of Destruction for the expansion cores and most mods
 
 Exordium ships no game data. The cores it downloads hold only the per-patch DLLs, `Game.exe`, `Patch_D2.mpq` and the language files. The game's own archives always come from your install.
+
+## Windows Defender
+
+Windows Defender may report Exordium or its game loader as a threat. This is a false positive caused by the unusual work
+the loader performs to start old Diablo II versions, load mod DLLs and isolate each mod in its own box. A new alert may
+appear when Exordium creates a box even though every box uses the same Exordium loader.
+
+Before setup, add the **Exordium folder** to Windows Security's exclusion list:
+
+1. Open **Windows Security**, then **Virus & threat protection**.
+2. Under Virus & threat protection settings, open **Manage settings**.
+3. Under Exclusions, open **Add or remove exclusions**.
+4. Choose **Add an exclusion**, then **Folder**, and select the folder containing `Exordium.exe`.
+
+If Defender has already quarantined a file, restore or allow it, then rebuild the affected box. Keep the exclusion limited
+to Exordium's folder: do not exclude your entire drive or Downloads folder. Only use releases from the
+[official GitHub repository](https://github.com/HarvestWombs/Exordium/releases), and treat third-party mods separately.
+Exordium identifies downloaded `.exe` installers and never runs them for you.
+
+Defender troubleshooting mode in **Settings, Diagnostics** reduces the behavior most likely to trigger antivirus
+heuristics, but it cannot guarantee that Defender will leave every box alone.
 
 ## Using Exordium
 
